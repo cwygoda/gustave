@@ -40,6 +40,7 @@
       "./node_modules/@plannotator/pi-extension",
       "./node_modules/pi-llama-cpp/src/index.ts",
       "./node_modules/pi-lens/dist/index.js",
+      "./node_modules/pi-agent-browser-native/dist/extensions/agent-browser/index.js",
       "./node_modules/pi-usage/extensions/usage/index.ts",
       "./node_modules/cc-safety-net/dist/pi/index.js",
       "./node_modules/@dietrichgebert/ponytail/pi-extension/index.js",
@@ -77,5 +78,8 @@
     "@types/node": "^26.6.6",
     "markdownlint-cli2": "^0.24.0",
     "typescript": "^7.0.2"
+  },
+  "optionalDependencies": {
+    "pi-agent-browser-native": "0.9.46"
   }
 }

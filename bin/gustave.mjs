@@ -145,7 +145,10 @@ function ensureDefaultPiSettings(agentDir, _packageRoot, config) {
   if (settings.powerline && typeof settings.powerline === "object" && !Array.isArray(settings.powerline)) {
     settings.powerline = deepMerge(defaultPowerline, settings.powerline);
     const items = Array.isArray(settings.powerline.customItems) ? settings.powerline.customItems : [];
-    settings.powerline.customItems = [...items, ...bundledPowerlineItems.filter(({ id }) => !items.some((item) => item?.id === id))];
+    settings.powerline.customItems = [
+      ...items,
+      ...bundledPowerlineItems.filter(({ id }) => !items.some((item) => item?.id === id)),
+    ];
   }
   writeFileSync(settingsFile, `${JSON.stringify(settings, null, 2)}\n`);
 }
@@ -274,7 +277,17 @@ if (argv[0] === "pi-help") {
 }
 
 const piArgs = Array.isArray(config.piArgs) ? config.piArgs : [];
+const browserExtension = join(
+  root,
+  "node_modules",
+  "pi-agent-browser-native",
+  "dist",
+  "extensions",
+  "agent-browser",
+  "index.js"
+);
 const bundledExtensions = [
+  ...(existsSync(browserExtension) ? [["--extension", browserExtension]] : []),
   ["--extension", packageFile("pi-powerline-footer", "index.ts")],
   ["--extension", packageFile("@plannotator/pi-extension", "index.ts")],
   ["--extension", packageFile("pi-llama-cpp", "src/index.ts")],

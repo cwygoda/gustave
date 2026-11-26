@@ -345,6 +345,11 @@ shell.
 | MCP | Pi `/mcp`, MCP tools, task-backed tool calls, `gustave mcp ...` | task-aware Pi 1.x MCP extension over stdio/HTTP |
 | Svelte | bundled Pi MCP server `svelte` | official Svelte documentation and autofix tools |
 | Paseo | `gustave paseo ...` | external multi-agent orchestration |
+| Browser | `agent_browser` | native browser automation via `pi-agent-browser-native` |
+
+### Browser setup
+
+The browser extension is optional. It supports Apple Silicon macOS and Linux with Node.js `^24.22.3 || >=26.13.1`. Follow the [upstream install guide](https://github.com/fitchmultz/pi-agent-browser-native#install-and-start) to install `agent-browser` 0.45.0 or newer on `PATH` and download Chrome. Gustave already loads the extension when installed, so skip the `pi install` step.
 
 ## Safety controls
 

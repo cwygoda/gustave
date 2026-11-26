@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -124,7 +124,10 @@ run("Ponytail resources", process.execPath, [
 const runtimeAgentDir = join(runtimeHome, "agent");
 mkdirSync(runtimeAgentDir, { recursive: true });
 const runtimeSettingsFile = join(runtimeAgentDir, "settings.json");
-writeFileSync(runtimeSettingsFile, JSON.stringify({ powerline: { customItems: [{ id: "gustave", prefix: "Custom" }] } }));
+writeFileSync(
+  runtimeSettingsFile,
+  JSON.stringify({ powerline: { customItems: [{ id: "gustave", prefix: "Custom" }] } })
+);
 writeFileSync(
   join(runtimeAgentDir, "mcp.json"),
   `${JSON.stringify(
@@ -157,6 +160,23 @@ runCheckingOutput(
   ["bin/gustave.mjs", "--no-session", "--list-models", "__gustave_self_test_no_model__"],
   { rejected: /Failed to load extension/, env: offlineRuntimeEnv }
 );
+if (existsSync(packageJsonPath("pi-agent-browser-native"))) {
+  const probe = join(runtimeHome, "browser-tool-probe.mjs");
+  writeFileSync(
+    probe,
+    `export default (pi) => pi.on('session_start', () => {
+      const registered = pi.getAllTools().some((tool) => tool.name === 'agent_browser');
+      console.error('Browser tool registered: ' + registered);
+      process.exit(registered ? 0 : 1);
+    });`
+  );
+  runCheckingOutput(
+    "Native browser tool registration",
+    process.execPath,
+    ["bin/gustave.mjs", "--no-session", "--mode", "rpc", "--extension", probe],
+    { expected: /Browser tool registered: true/, env: offlineRuntimeEnv }
+  );
+}
 const powerlineItems = JSON.parse(readFileSync(runtimeSettingsFile, "utf8")).powerline.customItems;
 if (
   powerlineItems.find((item) => item.id === "gustave")?.prefix !== "Custom" ||
