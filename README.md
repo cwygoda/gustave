@@ -340,6 +340,7 @@ shell.
 | Safety | `cc-safety-net`, `/cc-safety-net`, `/credential-redactor` | blocks destructive commands and secret access while redacting accidental credential output |
 | Bedrock auth | `/bedrock-login`, `GUSTAVE_BEDROCK_*` | renews Amazon Bedrock AWS CLI login sessions from cached refresh tokens, falls back to `aws login --profile=dev`, then offers to retry |
 | Models | `pi-llama-cpp`, `/models`, `/model` | uses local llama.cpp servers as model providers |
+| Code diagnostics | [`pi-lens`](https://github.com/apmantza/pi-lens), `/lens-health`, `/lens-toggle` | language-server diagnostics, linting, and formatting after edits |
 | Subscription usage | `pi-usage`, `/usage` | displays supported subscription quotas in the Powerline footer |
 | MCP | Pi `/mcp`, MCP tools, task-backed tool calls, `gustave mcp ...` | task-aware Pi 1.x MCP extension over stdio/HTTP |
 | Svelte | bundled Pi MCP server `svelte` | official Svelte documentation and autofix tools |

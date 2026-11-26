@@ -148,6 +148,7 @@ writeFileSync(
 const offlineRuntimeEnv = {
   GUSTAVE_HOME: runtimeHome,
   PI_CODING_AGENT_DIR: runtimeAgentDir,
+  PI_LENS_HOME: join(runtimeHome, "lens"),
   PI_OFFLINE: "1",
 };
 runCheckingOutput(
@@ -186,7 +187,11 @@ run("Commit hook rejects agent attribution", process.execPath, [
   "const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process'); const f=path.join(os.tmpdir(),'gustave-bad-commit-msg'); fs.writeFileSync(f,'fix(cli): validate commit hook\\n\\nGenerated with Claude Code\\n'); const r=cp.spawnSync(process.execPath,['bin/commit-msg-hook.mjs',f],{cwd:process.cwd(),stdio:'ignore'}); process.exit(r.status === 1 ? 0 : 1);",
 ]);
 run("Gustave help", process.execPath, ["bin/gustave.mjs", "--help"]);
-run("Pi help passthrough", process.execPath, ["bin/gustave.mjs", "pi-help"]);
+runCheckingOutput("Pi help exposes pi-lens flags", process.execPath, ["bin/gustave.mjs", "pi-help"], {
+  expected: /--no-lens\s+Start pi-lens disabled/,
+  rejected: /Failed to load extension/,
+  env: offlineRuntimeEnv,
+});
 run("Pi MCP command passthrough", process.execPath, ["bin/gustave.mjs", "mcp", "--help"], {
   env: { GUSTAVE_HOME: runtimeHome, PI_CODING_AGENT_DIR: runtimeAgentDir, PI_OFFLINE: "1" },
 });
