@@ -284,17 +284,6 @@ For multiple named servers and model overrides, configure `llamaSettings` in `~/
 
 Use `/models servers`, `/models settings`, and `/models overrides` to manage the configuration interactively. Use `/login` to add an API key for an authenticated server.
 
-### Claude Code bridge
-
-Gustave bundles [`pi-claude-bridge`](https://pi.dev/packages/pi-claude-bridge), which exposes Claude Code as the `claude-bridge` model provider. Authenticate with Claude Code, start Gustave, then select a bridge model from `/model`:
-
-```bash
-claude auth login
-gustave
-```
-
-Bridge configuration lives in `~/.gustave/agent/claude-bridge.json`. The bridge uses Claude Code authentication rather than Gustave's `/login`.
-
 ### Bedrock credential refresh
 
 When the provider is Amazon Bedrock and a request fails with `401`/`403` or an
@@ -335,7 +324,7 @@ shell.
 | Codemode | `codemode` | Pi 1.x JavaScript tool orchestration enabled by default |
 | Safety | `cc-safety-net`, `/cc-safety-net`, `/credential-redactor` | blocks destructive commands and secret access while redacting accidental credential output |
 | Bedrock auth | `/bedrock-login`, `GUSTAVE_BEDROCK_*` | renews Amazon Bedrock AWS CLI login sessions from cached refresh tokens, falls back to `aws login --profile=dev`, then offers to retry |
-| Models | `pi-llama-cpp`, `pi-claude-bridge`, `/models`, `/model` | uses local llama.cpp servers or Claude Code as model providers |
+| Models | `pi-llama-cpp`, `/models`, `/model` | uses local llama.cpp servers as model providers |
 | MCP | Pi `/mcp`, MCP tools, task-backed tool calls, `gustave mcp ...` | task-aware Pi 1.x MCP extension over stdio/HTTP |
 | Svelte | bundled Pi MCP server `svelte` | official Svelte documentation and autofix tools |
 | Paseo | `gustave paseo ...` | external multi-agent orchestration |

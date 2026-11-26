@@ -121,10 +121,6 @@ run("Ponytail resources", process.execPath, [
   "-e",
   "const fs=require('fs'); fs.accessSync('node_modules/@dietrichgebert/ponytail/pi-extension/index.js'); for (const skill of ['ponytail','ponytail-audit','ponytail-debt','ponytail-gain','ponytail-help','ponytail-review']) fs.accessSync('node_modules/@dietrichgebert/ponytail/skills/'+skill+'/SKILL.md')",
 ]);
-run("Claude bridge extension dependency", process.execPath, [
-  "-e",
-  "require('fs').accessSync('node_modules/pi-claude-bridge/src/index.ts')",
-]);
 const runtimeAgentDir = join(runtimeHome, "agent");
 mkdirSync(runtimeAgentDir, { recursive: true });
 writeFileSync(
@@ -157,12 +153,6 @@ runCheckingOutput(
   process.execPath,
   ["bin/gustave.mjs", "--no-session", "--list-models", "__gustave_self_test_no_model__"],
   { rejected: /Failed to load extension/, env: offlineRuntimeEnv }
-);
-runCheckingOutput(
-  "Claude bridge model provider",
-  process.execPath,
-  ["bin/gustave.mjs", "--no-session", "--list-models", "claude-bridge"],
-  { expected: /^claude-bridge\s+claude-/m, rejected: /Failed to load extension/, env: offlineRuntimeEnv }
 );
 const migratedMcpServers = JSON.parse(readFileSync(join(runtimeAgentDir, "mcp.json"), "utf8")).mcpServers;
 if (

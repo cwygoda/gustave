@@ -288,7 +288,6 @@ const bundledExtensions = [
   ["--extension", packageFile("pi-llama-cpp", "src/index.ts")],
   ["--extension", packageFile("cc-safety-net", "dist/pi/index.js")],
   ["--extension", packageFile("@dietrichgebert/ponytail", "pi-extension/index.js")],
-  ["--extension", packageFile("pi-claude-bridge", "src/index.ts")],
   ...[
     "ask-user.ts",
     "bedrock-auth.ts",
