@@ -30,6 +30,7 @@
     "cc-safety-net": "^2.7.6",
     "pi-llama-cpp": "^0.21.0",
     "pi-powerline-footer": "^0.22.0",
+    "pi-usage": "0.3.0",
     "typebox": "^1.4.5"
   },
   "pi": {
@@ -37,6 +38,7 @@
       "./node_modules/pi-powerline-footer/index.ts",
       "./node_modules/@plannotator/pi-extension",
       "./node_modules/pi-llama-cpp/src/index.ts",
+      "./node_modules/pi-usage/extensions/usage/index.ts",
       "./node_modules/cc-safety-net/dist/pi/index.js",
       "./node_modules/@dietrichgebert/ponytail/pi-extension/index.js",
       "./extensions"

@@ -3,6 +3,10 @@
 overrides:
   '@modelcontextprotocol/sdk': 1.32.2
   '@modelcontextprotocol/sdk>@hono/node-server': 2.1.6
+  # Pi 1.x maps these legacy imports to the bundled host modules.
+  'pi-usage>@mariozechner/pi-ai': '-'
+  'pi-usage>@mariozechner/pi-coding-agent': '-'
+  'pi-usage>@mariozechner/pi-tui': '-'
 
 allowBuilds:
   '@google/genai': false

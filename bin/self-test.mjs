@@ -123,6 +123,8 @@ run("Ponytail resources", process.execPath, [
 ]);
 const runtimeAgentDir = join(runtimeHome, "agent");
 mkdirSync(runtimeAgentDir, { recursive: true });
+const runtimeSettingsFile = join(runtimeAgentDir, "settings.json");
+writeFileSync(runtimeSettingsFile, JSON.stringify({ powerline: { customItems: [{ id: "gustave", prefix: "Custom" }] } }));
 writeFileSync(
   join(runtimeAgentDir, "mcp.json"),
   `${JSON.stringify(
@@ -154,6 +156,15 @@ runCheckingOutput(
   ["bin/gustave.mjs", "--no-session", "--list-models", "__gustave_self_test_no_model__"],
   { rejected: /Failed to load extension/, env: offlineRuntimeEnv }
 );
+const powerlineItems = JSON.parse(readFileSync(runtimeSettingsFile, "utf8")).powerline.customItems;
+if (
+  powerlineItems.find((item) => item.id === "gustave")?.prefix !== "Custom" ||
+  powerlineItems.find((item) => item.id === "subscription-usage")?.position !== "secondary"
+) {
+  console.error("✗ Powerline usage segment migration failed");
+  process.exit(1);
+}
+console.log("✓ Powerline usage segment migration");
 const migratedMcpServers = JSON.parse(readFileSync(join(runtimeAgentDir, "mcp.json"), "utf8")).mcpServers;
 if (
   migratedMcpServers["svelte-local"] ||

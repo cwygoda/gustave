@@ -7,6 +7,9 @@ settings:
 overrides:
   '@modelcontextprotocol/sdk': 1.32.2
   '@modelcontextprotocol/sdk>@hono/node-server': 2.1.6
+  pi-usage>@mariozechner/pi-ai: '-'
+  pi-usage>@mariozechner/pi-coding-agent: '-'
+  pi-usage>@mariozechner/pi-tui: '-'
 
 importers:
 
@@ -51,6 +54,9 @@ importers:
       pi-powerline-footer:
         specifier: ^0.22.0
         version: 0.22.0(@earendil-works/pi-ai@1.5.0(@aws-sdk/credential-provider-node@3.972.94)(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@smithy/signature-v4@5.7.5)(undici@8.12.3)(ws@8.22.1)(zod@4.6.7))(@earendil-works/pi-coding-agent@1.5.0(@aws-sdk/credential-provider-node@3.972.94)(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@smithy/signature-v4@5.7.5)(ws@8.22.1)(zod@4.6.7))(@earendil-works/pi-tui@1.5.0)
+      pi-usage:
+        specifier: 0.3.0
+        version: 0.3.0
       typebox:
         specifier: ^1.4.5
         version: 1.4.5
@@ -2139,6 +2145,9 @@ packages:
       '@earendil-works/pi-ai': '>=0.81.0'
       '@earendil-works/pi-coding-agent': '>=0.81.0'
       '@earendil-works/pi-tui': '>=0.81.0'
+
+  pi-usage@0.3.0:
+    resolution: {integrity: sha512-ilHDW+qYYF/lD6jm9qnMpkLnNoKhB8oqVqpWc3udT+Klr5IgJVtf7U2k5maMQJuchFGJgDFYpQZShUbj5rSMAw==}
 
   picomatch@2.3.2:
     resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
@@ -5022,6 +5031,8 @@ snapshots:
       '@earendil-works/pi-ai': 1.5.0(@aws-sdk/credential-provider-node@3.972.94)(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@smithy/signature-v4@5.7.5)(undici@8.12.3)(ws@8.22.1)(zod@4.6.7)
       '@earendil-works/pi-coding-agent': 1.5.0(@aws-sdk/credential-provider-node@3.972.94)(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@smithy/signature-v4@5.7.5)(ws@8.22.1)(zod@4.6.7)
       '@earendil-works/pi-tui': 1.5.0
+
+  pi-usage@0.3.0: {}
 
   picomatch@2.3.2: {}
 

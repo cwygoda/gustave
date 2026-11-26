@@ -284,6 +284,21 @@ For multiple named servers and model overrides, configure `llamaSettings` in `~/
 
 Use `/models servers`, `/models settings`, and `/models overrides` to manage the configuration interactively. Use `/login` to add an API key for an authenticated server.
 
+### Subscription usage
+
+Powerline shows the percentage used in the session and weekly quota windows for
+the active Codex, Z.AI, or Kimi For Coding model. Open `/usage` for the full
+[pi-usage](https://www.npmjs.com/package/pi-usage) panel and reset times when
+available. Sign in with `/login` for Codex, or set the provider's API key for
+Z.AI or Kimi.
+
+The footer checks on startup, model selection, and after an agent response,
+at most once every two minutes per provider. It hides when usage is unavailable
+or Gustave starts with `--offline`. To hide it permanently, add
+`custom:subscription-usage` to `powerline.disabledSegments`. If you define your
+own `powerline.layout.secondary`, add `custom:subscription-usage` to that list
+to show it.
+
 ### Bedrock credential refresh
 
 When the provider is Amazon Bedrock and a request fails with `401`/`403` or an
@@ -325,6 +340,7 @@ shell.
 | Safety | `cc-safety-net`, `/cc-safety-net`, `/credential-redactor` | blocks destructive commands and secret access while redacting accidental credential output |
 | Bedrock auth | `/bedrock-login`, `GUSTAVE_BEDROCK_*` | renews Amazon Bedrock AWS CLI login sessions from cached refresh tokens, falls back to `aws login --profile=dev`, then offers to retry |
 | Models | `pi-llama-cpp`, `/models`, `/model` | uses local llama.cpp servers as model providers |
+| Subscription usage | `pi-usage`, `/usage` | displays supported subscription quotas in the Powerline footer |
 | MCP | Pi `/mcp`, MCP tools, task-backed tool calls, `gustave mcp ...` | task-aware Pi 1.x MCP extension over stdio/HTTP |
 | Svelte | bundled Pi MCP server `svelte` | official Svelte documentation and autofix tools |
 | Paseo | `gustave paseo ...` | external multi-agent orchestration |

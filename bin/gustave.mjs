@@ -116,14 +116,10 @@ function ensureDefaultPiSettings(agentDir, _packageRoot, config) {
 
   removeGustaveManagedResourceSettings(settings);
 
-  const gustavePowerlineItem = {
-    id: "gustave",
-    statusKey: "gustave",
-    position: "right",
-    prefix: "Gustave",
-    color: "accent",
-    hideWhenMissing: false,
-  };
+  const bundledPowerlineItems = [
+    { id: "gustave", position: "right", prefix: "Gustave", color: "accent", hideWhenMissing: false },
+    { id: "subscription-usage", position: "secondary", prefix: "Usage", color: "accent" },
+  ];
   const configuredPowerline =
     config.powerline && typeof config.powerline === "object" && !Array.isArray(config.powerline)
       ? config.powerline
@@ -137,7 +133,6 @@ function ensureDefaultPiSettings(agentDir, _packageRoot, config) {
       path: { mode: "basename" },
       model: { display: "name" },
       cost: { subscriptionDisplay: "subscription" },
-      customItems: [gustavePowerlineItem],
     },
     configuredPowerline
   );
@@ -146,14 +141,11 @@ function ensureDefaultPiSettings(agentDir, _packageRoot, config) {
   if (!settings.defaultProjectTrust) settings.defaultProjectTrust = config.defaultProjectTrust ?? "ask";
   if (settings.enableSkillCommands === undefined) settings.enableSkillCommands = true;
   if (settings.defaultTools === undefined) settings.defaultTools = config.defaultTools ?? ["+codemode"];
-  if (settings.powerline === undefined) {
-    settings.powerline = defaultPowerline;
-  } else if (settings.powerline && typeof settings.powerline === "object" && !Array.isArray(settings.powerline)) {
-    const existingCustomItems = Array.isArray(settings.powerline.customItems) ? settings.powerline.customItems : [];
+  if (settings.powerline === undefined) settings.powerline = defaultPowerline;
+  if (settings.powerline && typeof settings.powerline === "object" && !Array.isArray(settings.powerline)) {
     settings.powerline = deepMerge(defaultPowerline, settings.powerline);
-    if (!existingCustomItems.some((item) => item && typeof item === "object" && item.id === "gustave")) {
-      settings.powerline.customItems = [...existingCustomItems, gustavePowerlineItem];
-    }
+    const items = Array.isArray(settings.powerline.customItems) ? settings.powerline.customItems : [];
+    settings.powerline.customItems = [...items, ...bundledPowerlineItems.filter(({ id }) => !items.some((item) => item?.id === id))];
   }
   writeFileSync(settingsFile, `${JSON.stringify(settings, null, 2)}\n`);
 }
@@ -286,6 +278,7 @@ const bundledExtensions = [
   ["--extension", packageFile("pi-powerline-footer", "index.ts")],
   ["--extension", packageFile("@plannotator/pi-extension", "index.ts")],
   ["--extension", packageFile("pi-llama-cpp", "src/index.ts")],
+  ["--extension", packageFile("pi-usage", "extensions/usage/index.ts")],
   ["--extension", packageFile("cc-safety-net", "dist/pi/index.js")],
   ["--extension", packageFile("@dietrichgebert/ponytail", "pi-extension/index.js")],
   ...[
@@ -298,6 +291,7 @@ const bundledExtensions = [
     "memory.ts",
     "research.ts",
     "subagents.ts",
+    "usage-footer.ts",
   ].map((file) => ["--extension", join(root, "extensions", file)]),
   ["--extension", join(root, "extensions", "mcp-tasks", "index.ts")],
 ].flat();
