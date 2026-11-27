@@ -1,4 +1,10 @@
-
+allowBuilds:
+  '@ast-grep/cli': true
+  '@google/genai': false
+  esbuild: true
+  msgpackr-extract: set this to true or false
+  node-pty: false
+  protobufjs: false
 # Security-patched releases compatible with upstream semver ranges.
 overrides:
   '@modelcontextprotocol/sdk': 1.32.2
@@ -7,12 +13,6 @@ overrides:
   'pi-usage>@mariozechner/pi-ai': '-'
   'pi-usage>@mariozechner/pi-coding-agent': '-'
   'pi-usage>@mariozechner/pi-tui': '-'
-
-allowBuilds:
-  '@google/genai': false
-  esbuild: true
-  node-pty: false
-  protobufjs: false
 peerDependencyRules:
   allowedVersions:
     '@pierre/theme': '2.0.0'
