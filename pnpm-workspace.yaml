@@ -2,13 +2,13 @@ allowBuilds:
   '@ast-grep/cli': true
   '@google/genai': false
   esbuild: true
-  msgpackr-extract: set this to true or false
+  msgpackr-extract: true
   node-pty: false
   protobufjs: false
 # Security-patched releases compatible with upstream semver ranges.
 overrides:
   '@modelcontextprotocol/sdk': 1.32.2
-  '@modelcontextprotocol/sdk>@hono/node-server': 2.1.6
+  '@modelcontextprotocol/sdk>@hono/node-server': 2.1.11
   # Pi 1.x maps these legacy imports to the bundled host modules.
   'pi-usage>@mariozechner/pi-ai': '-'
   'pi-usage>@mariozechner/pi-coding-agent': '-'

@@ -18,21 +18,21 @@
   },
   "dependencies": {
     "@citedy/game-sounds": "^3.0.1",
-    "@dietrichgebert/ponytail": "^5.3.3",
-    "@earendil-works/pi-agent-core": "^1.5.0",
-    "@earendil-works/pi-ai": "^1.5.0",
-    "@earendil-works/pi-coding-agent": "^1.6.1",
-    "@earendil-works/pi-mcp": "1.5.0",
-    "@earendil-works/pi-tui": "^1.5.0",
-    "@getpaseo/cli": "^0.15.3",
+    "@dietrichgebert/ponytail": "^5.4.0",
+    "@earendil-works/pi-agent-core": "^1.10.0",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-mcp": "1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@getpaseo/cli": "^0.21.1",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@plannotator/pi-extension": "^0.28.51",
-    "cc-safety-net": "^2.7.6",
-    "pi-lens": "4.5.2",
-    "pi-llama-cpp": "^0.23.2",
+    "@plannotator/pi-extension": "^0.29.29",
+    "cc-safety-net": "^2.9.6",
+    "pi-lens": "4.6.1",
+    "pi-llama-cpp": "^0.24.0",
     "pi-powerline-footer": "^0.22.0",
     "pi-usage": "0.3.0",
-    "typebox": "^1.4.5"
+    "typebox": "^1.4.9"
   },
   "pi": {
     "extensions": [
@@ -74,12 +74,12 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test && node ./bin/gustave.mjs self-test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.6",
-    "@types/node": "^26.6.6",
-    "markdownlint-cli2": "^0.24.0",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "markdownlint-cli2": "^0.24.2",
     "typescript": "^7.0.2"
   },
   "optionalDependencies": {
-    "pi-agent-browser-native": "0.9.46"
+    "pi-agent-browser-native": "0.9.78"
   }
 }
